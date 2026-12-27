@@ -4,7 +4,7 @@
     "appId": 1092631,
     "appName": "Daily Data",
     "appType": "watchface",
-    "version": { "code": 2, "name": "1.1.0" },
+    "version": { "code": 3, "name": "1.2.0" },
     "icon": "icon.png",
     "vender": "personal",
     "description": "Digital watch face for Amazfit Bip 6",

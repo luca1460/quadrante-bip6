@@ -83,7 +83,13 @@ WatchFace({
     number('col', T.STAND, 20, 386, 84, 26, C, col)
     number('col', T.CAL, 108, 386, 84, 26, C, col)
     number('col', T.SLEEP, 193, 386, 96, 26, C, { invalid_image: 'col/none.png', dot_image: 'col/colon.png' })
-    number('col', T.PAI_WEEKLY, 290, 386, 76, 26, C, col)
+    // Meteo: l'orologio sceglie l'icona tra le 29 condizioni ufficiali (0 = nuvoloso, 3 = sereno...)
+    add(W.IMG_LEVEL, { x: 304, y: 349, image_array: seq('meteo', 0, 28), image_length: 29, type: T.WEATHER_CURRENT, show_level: NORMAL })
+    number('col', T.WEATHER_CURRENT, 290, 386, 76, 26, C, {
+      invalid_image: 'col/none.png', negative_image: 'col/minus.png',
+      unit_en: 'col/deg.png', unit_sc: 'col/deg.png', unit_tc: 'col/deg.png',
+      imperial_unit_en: 'col/deg.png', imperial_unit_sc: 'col/deg.png', imperial_unit_tc: 'col/deg.png'
+    })
 
     // --- Tocchi: schermate di sistema aperte per nome ---
     const open = (name, x, y, w, h, screen) => {
@@ -113,7 +119,7 @@ WatchFace({
     jump('stand', 18, 352, 87, 66, T.STAND)
     jump('cal', 107, 352, 88, 66, T.CAL)
     jump('sleep', 197, 352, 88, 66, T.SLEEP)
-    jump('pai', 287, 352, 87, 66, T.PAI_WEEKLY)
+    open('meteo', 287, 346, 87, 72, 'WeatherScreen')
 
     // --- Schermo sempre acceso: solo ora e data, attenuate ---
     time('aod_h', 'aod_m', AOD)
