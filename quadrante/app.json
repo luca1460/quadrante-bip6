@@ -1,0 +1,32 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1092631,
+    "appName": "Daily Data",
+    "appType": "watchface",
+    "version": { "code": 1, "name": "1.0.0" },
+    "icon": "icon.png",
+    "vender": "personal",
+    "description": "Digital watch face for Amazfit Bip 6",
+    "cover": ["icon.png"]
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": { "compatible": "1.0.0", "target": "1.0.1", "minVersion": "1.0.0" }
+  },
+  "targets": {
+    "bip-6": {
+      "module": {
+        "watchface": { "path": "watchface/index", "main": 1, "editable": 0, "lockscreen": 1 }
+      },
+      "platforms": [
+        { "name": "Amazfit Bip 6", "deviceSource": 9765120 },
+        { "name": "Amazfit Bip 6 W", "deviceSource": 9765121 },
+        { "name": "Amazfit Bip 6 W64", "deviceSource": 10158337 }
+      ],
+      "designWidth": 390
+    }
+  },
+  "i18n": { "en-US": { "appName": "Daily Data" } },
+  "defaultLanguage": "en-US"
+}

@@ -1,0 +1,45 @@
+name: Quadrante Bip 6
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copia il progetto
+        run: cp -r quadrante "$RUNNER_TEMP/wf"
+      - name: Crea il pacchetto
+        run: |
+          npm install -g @zeppos/zeus-cli
+          cd "$RUNNER_TEMP/wf"
+          timeout 300 zeus build < /dev/null
+          ls -R dist
+      - name: Prepara pacchetto e QR
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/zab"
+          unzip -q -o "$(find "$RUNNER_TEMP/wf/dist" -name '*.zab' | head -1)" -d "$RUNNER_TEMP/zab"
+          ZPK="$(find "$RUNNER_TEMP/zab" "$RUNNER_TEMP/wf/dist" -name '*.zpk' | head -1)"
+          test -n "$ZPK"
+          cp "$ZPK" "$RUNNER_TEMP/out/quadrante.zpk"
+          cd "$RUNNER_TEMP/out"
+          URL="raw.githubusercontent.com/$GITHUB_REPOSITORY/build/quadrante.zpk"
+          npx --yes qrcode -o qr-1.png -w 600 "watchface://$URL"
+          npx --yes qrcode -o qr-2.png -w 600 "zpkd1://$URL"
+          printf '# Quadrante Bip 6\n\nScansiona dalla modalita sviluppatore di Zepp.\n\n## QR 1\n\n![QR 1](qr-1.png)\n\n## QR 2 (solo se il primo non funziona)\n\n![QR 2](qr-2.png)\n' > README.md
+      - name: Pubblica nel ramo build
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b build
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "Quadrante"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" build
