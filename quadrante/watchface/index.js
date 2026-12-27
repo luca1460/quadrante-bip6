@@ -25,9 +25,9 @@ WatchFace({
 
     const time = (hours, minutes, level) => {
       add(W.IMG_TIME, {
-        hour_zero: 1, hour_startX: 198, hour_startY: 48, hour_array: seq(hours, 0, 9),
+        hour_zero: 1, hour_startX: 184, hour_startY: 32, hour_array: seq(hours, 0, 9),
         hour_space: 0, hour_align: hmUI.align.LEFT,
-        minute_zero: 1, minute_startX: 198, minute_startY: 156, minute_array: seq(minutes, 0, 9),
+        minute_zero: 1, minute_startX: 184, minute_startY: 152, minute_array: seq(minutes, 0, 9),
         minute_space: 0, minute_align: hmUI.align.LEFT, minute_follow: 0,
         show_level: level
       })
@@ -37,14 +37,14 @@ WatchFace({
       const week = seq('week' + suffix, 1, 7) // da lunedi' a domenica
       const day = seq('day' + suffix, 0, 9)
       const month = seq('month' + suffix, 1, 12)
-      add(W.IMG_WEEK, { x: 34, y: 278, week_en: week, week_tc: week, week_sc: week, show_level: level })
+      add(W.IMG_WEEK, { x: 15, y: 268, week_en: week, week_tc: week, week_sc: week, show_level: level })
       add(W.IMG_DATE, {
-        day_startX: 180, day_startY: 278, day_zero: 1, day_space: 0, day_align: hmUI.align.LEFT,
+        day_startX: 184, day_startY: 268, day_zero: 1, day_space: 0, day_align: hmUI.align.LEFT,
         day_en_array: day, day_sc_array: day, day_tc_array: day, day_is_character: false,
         show_level: level
       })
       add(W.IMG_DATE, {
-        month_startX: 216, month_startY: 278, month_is_character: true,
+        month_startX: 222, month_startY: 268, month_is_character: true,
         month_en_array: month, month_sc_array: month, month_tc_array: month,
         show_level: level
       })
@@ -66,24 +66,24 @@ WatchFace({
 
     const L = hmUI.align.LEFT
     const C = hmUI.align.CENTER_H
-    add(W.IMG_LEVEL, { x: 78, y: 62, image_array: seq('zone', 1, 6), image_length: 6, type: T.HEART, show_level: NORMAL })
-    number('red', T.HEART, 44, 92, 140, 24, L, {
+    add(W.IMG_LEVEL, { x: 58, y: 39, image_array: seq('zone', 1, 6), image_length: 6, type: T.HEART, show_level: NORMAL })
+    number('red', T.HEART, 22, 70, 160, 28, L, {
       unit_en: 'red/bpm.png', unit_sc: 'red/bpm.png', unit_tc: 'red/bpm.png', invalid_image: 'red/none.png'
     })
-    number('grn', T.DISTANCE, 34, 166, 155, 24, L, {
+    number('grn', T.DISTANCE, 20, 150, 164, 28, L, {
       dot_image: 'grn/dot.png', invalid_image: 'grn/none.png',
       unit_en: 'grn/km.png', unit_sc: 'grn/km.png', unit_tc: 'grn/km.png',
       imperial_unit_en: 'grn/mi.png', imperial_unit_sc: 'grn/mi.png', imperial_unit_tc: 'grn/mi.png'
     })
-    number('blu', T.STEP, 34, 235, 155, 24, L, { invalid_image: 'blu/none.png' })
-    number('bat', T.BATTERY, 178, 315, 66, 18, L, {
+    number('blu', T.STEP, 20, 230, 164, 28, L, { invalid_image: 'blu/none.png' })
+    number('bat', T.BATTERY, 174, 317, 76, 20, C, {
       unit_en: 'bat/pct.png', unit_sc: 'bat/pct.png', unit_tc: 'bat/pct.png'
     })
     const col = { invalid_image: 'col/none.png' }
-    number('col', T.STAND, 40, 374, 76, 22, C, col)
-    number('col', T.CAL, 118, 374, 76, 22, C, col)
-    number('col', T.SLEEP, 196, 374, 76, 22, C, { invalid_image: 'col/none.png', dot_image: 'col/colon.png' })
-    number('col', T.PAI_WEEKLY, 274, 374, 76, 22, C, col)
+    number('col', T.STAND, 20, 386, 84, 26, C, col)
+    number('col', T.CAL, 108, 386, 84, 26, C, col)
+    number('col', T.SLEEP, 193, 386, 96, 26, C, { invalid_image: 'col/none.png', dot_image: 'col/colon.png' })
+    number('col', T.PAI_WEEKLY, 290, 386, 76, 26, C, col)
 
     // --- Tocchi: schermate di sistema aperte per nome ---
     const open = (name, x, y, w, h, screen) => {
@@ -100,23 +100,23 @@ WatchFace({
         show_level: NORMAL
       })
     }
-    open('heart', 34, 46, 150, 78, 'heart_app_Screen')
-    open('dist', 34, 134, 150, 60, 'activityAppScreen')
-    open('step', 34, 200, 150, 66, 'activityAppScreen')
-    open('date', 34, 272, 322, 32, 'ScheduleCalScreen') // calendario
+    open('heart', 14, 34, 164, 74, 'heart_app_Screen')
+    open('dist', 14, 118, 164, 66, 'activityAppScreen')
+    open('step', 14, 196, 164, 68, 'activityAppScreen')
+    open('date', 14, 266, 362, 38, 'ScheduleCalScreen') // calendario
 
     // --- Tocchi: schermata scelta dall'orologio in base al dato ---
     const jump = (name, x, y, w, h, type) => {
       add(W.IMG_CLICK, { x, y, w, h, src: 'tap/' + name + '.png', type, show_level: NORMAL })
     }
-    jump('batt', 135, 306, 120, 36, T.BATTERY)
-    jump('stand', 40, 344, 77, 64, T.STAND)
-    jump('cal', 118, 344, 77, 64, T.CAL)
-    jump('sleep', 196, 344, 77, 64, T.SLEEP)
-    jump('pai', 274, 344, 77, 64, T.PAI_WEEKLY)
+    jump('batt', 130, 306, 130, 42, T.BATTERY)
+    jump('stand', 18, 352, 87, 66, T.STAND)
+    jump('cal', 107, 352, 88, 66, T.CAL)
+    jump('sleep', 197, 352, 88, 66, T.SLEEP)
+    jump('pai', 287, 352, 87, 66, T.PAI_WEEKLY)
 
     // --- Schermo sempre acceso: solo ora e data, attenuate ---
-    time('aod', 'aod', AOD)
+    time('aod_h', 'aod_m', AOD)
     date('_aod', AOD)
   },
 
