@@ -33,6 +33,9 @@ jobs:
           URL="raw.githubusercontent.com/$GITHUB_REPOSITORY/build/quadrante.zpk"
           npx --yes qrcode -o qr-1.png -w 600 "watchface://$URL"
           npx --yes qrcode -o qr-2.png -w 600 "zpkd1://$URL"
+          V="$(node -p "require('$GITHUB_WORKSPACE/quadrante/app.json').app.version.name")"
+          cp quadrante.zpk "quadrante-$V.zpk"
+          npx --yes qrcode -o qr-versione.png -w 600 "zpkd1://raw.githubusercontent.com/$GITHUB_REPOSITORY/build/quadrante-$V.zpk"
           printf '# Quadrante Bip 6\n\nScansiona dalla modalita sviluppatore di Zepp.\n\n## QR 1\n\n![QR 1](qr-1.png)\n\n## QR 2 (solo se il primo non funziona)\n\n![QR 2](qr-2.png)\n' > README.md
       - name: Pubblica nel ramo build
         run: |
