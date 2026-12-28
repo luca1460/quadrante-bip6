@@ -25,9 +25,9 @@ WatchFace({
 
     const time = (hours, minutes, level) => {
       add(W.IMG_TIME, {
-        hour_zero: 1, hour_startX: 161, hour_startY: 25, hour_array: seq(hours, 0, 9),
+        hour_zero: 1, hour_startX: 161, hour_startY: 22, hour_array: seq(hours, 0, 9),
         hour_space: 0, hour_align: hmUI.align.LEFT,
-        minute_zero: 1, minute_startX: 161, minute_startY: 160, minute_array: seq(minutes, 0, 9),
+        minute_zero: 1, minute_startX: 161, minute_startY: 153, minute_array: seq(minutes, 0, 9),
         minute_space: 0, minute_align: hmUI.align.LEFT, minute_follow: 0,
         show_level: level
       })
@@ -44,10 +44,10 @@ WatchFace({
         const b = DAY_W[clock.day - 1]
         const x = Math.floor((390 - (a + 21 + b + 3 + MONTH_W[clock.month - 1])) / 2)
         return [
-          { x: x, y: 282, src: 'week/' + clock.week + '.png' },
-          { x: x + a + 8, y: 289, src: 'sep.png' },
-          { x: x + a + 21, y: 282, src: 'day/' + clock.day + '.png' },
-          { x: x + a + 24 + b, y: 282, src: 'month/' + clock.month + '.png' }
+          { x: x, y: 283, src: 'week/' + clock.week + '.png' },
+          { x: x + a + 8, y: 290, src: 'sep.png' },
+          { x: x + a + 21, y: 283, src: 'day/' + clock.day + '.png' },
+          { x: x + a + 24 + b, y: 283, src: 'month/' + clock.month + '.png' }
         ]
       }
       const parts = place().map((p) => hmUI.createWidget(W.IMG, { x: p.x, y: p.y, src: p.src, show_level: NORMAL }))
@@ -61,14 +61,14 @@ WatchFace({
       const week = seq('week_aod', 1, 7) // da lunedi' a domenica
       const day = seq('day_aod', 0, 9)
       const month = seq('month_aod', 1, 12)
-      add(W.IMG_WEEK, { x: 19, y: 282, week_en: week, week_tc: week, week_sc: week, show_level: AOD })
+      add(W.IMG_WEEK, { x: 19, y: 283, week_en: week, week_tc: week, week_sc: week, show_level: AOD })
       add(W.IMG_DATE, {
-        day_startX: 188, day_startY: 282, day_zero: 1, day_space: 0, day_align: hmUI.align.LEFT,
+        day_startX: 188, day_startY: 283, day_zero: 1, day_space: 0, day_align: hmUI.align.LEFT,
         day_en_array: day, day_sc_array: day, day_tc_array: day, day_is_character: false,
         show_level: AOD
       })
       add(W.IMG_DATE, {
-        month_startX: 226, month_startY: 282, month_is_character: true,
+        month_startX: 226, month_startY: 283, month_is_character: true,
         month_en_array: month, month_sc_array: month, month_tc_array: month,
         show_level: AOD
       })
